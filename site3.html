@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porto Seguro | Suporte à Vida</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --soft-blue: #eff6ff;
+            --text-dark: #1e293b;
+            --white: #ffffff;
+            --accent: #10b981;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--soft-blue);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--white);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            background: var(--white);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .tab-btn {
+            padding: 15px 25px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #64748b;
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .container {
+            flex: 1;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Interface de Chat */
+        .chat-container {
+            height: 300px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button.send-btn {
+            padding: 10px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Info Humana */
+        .contact-card {
+            border-left: 5px solid var(--accent);
+            background: #f0fdf4;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .emergency {
+            color: #ef4444;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌿 Porto Seguro</h1>
+    <p>Você não está sozinho. Estamos aqui para ouvir.</p>
+</header>
+
+<nav class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab(event, 'inicio')">Início</button>
+    <button class="tab-btn" onclick="openTab(event, 'ia')">Falar com IA</button>
+    <button class="tab-btn" onclick="openTab(event, 'humano')">Falar com Humano</button>
+</nav>
+
+<div class="container">
+    <div id="inicio" class="tab-content active">
+        <h2>Bem-vindo ao Suporte à Vida</h2>
+        <p>Este espaço foi criado para oferecer acolhimento imediato. Escolha a forma de contato que te deixar mais confortável.</p>
+        <div class="contact-card">
+            <strong>Dica:</strong> A IA está disponível 24/7 para desabafos imediatos. Nossos voluntários humanos atendem conforme a disponibilidade da rede.
+        </div>
+        <p class="emergency">⚠️ Em caso de emergência imediata, ligue para o CVV no número 188.</p>
+    </div>
+
+    <div id="ia" class="tab-content">
+        <h2>Assistente Virtual de Acolhimento</h2>
+        <p>Sinta-se à vontade para escrever o que está sentindo. Nossa IA está aqui para te ouvir sem julgamentos.</p>
+        <div class="chat-container" id="chat-ia">
+            <p><strong>IA:</strong> Olá. Como você está se sentindo hoje? Quer conversar?</p>
+        </div>
+        <div class="input-group">
+            <input type="text" placeholder="Digite sua mensagem...">
+            <button class="send-btn">Enviar</button>
+        </div>
+    </div>
+
+    <div id="humano" class="tab-content">
+        <h2>Atendimento Humanizado</h2>
+        <p>Conecte-se com um de nossos voluntários capacitados para uma conversa em tempo real.</p>
+        <div class="chat-container" id="chat-humano">
+            <p><em>Aguardando um voluntário ficar disponível...</em></p>
+        </div>
+        <div class="contact-card">
+            <p>📍 <strong>Fila de espera:</strong> 2 pessoas à frente.</p>
+            <p>Tempo estimado: 5 minutos.</p>
+        </div>
+        <div class="input-group">
+            <input type="text" placeholder="Aguarde a conexão..." disabled>
+            <button class="send-btn" style="background: #94a3b8;" disabled>Enviar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabContent, tabBtns;
+
+        // Esconder todos os conteúdos
+        tabContent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabContent.length; i++) {
+            tabContent[i].classList.remove("active");
+        }
+
+        // Remover classe active de todos os botões
+        tabBtns = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tabBtns.length; i++) {
+            tabBtns[i].classList.remove("active");
+        }
+
+        // Mostrar aba atual e adicionar classe active ao botão
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
